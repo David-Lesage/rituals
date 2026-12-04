@@ -821,13 +821,14 @@ CONTENUS = {
             ('Tarif', 'Prix libre', 'À partir de 20 €'),
             ('Jauge', 'Places limitées', 'Réservation en ligne'),
             ('Invités', 'Julien Dub, Lucie Andersen, Jordan, Iris Chasles',
-             'Violon, saxophone, guitare · Iris Chasles : voix et danse derviche'),
+             'Violon, saxophone, guitare · Iris Chasles : voix et danse de tournoiement'),
         ],
         # Les mots de David (04/12/2026) : « Voix handpan electronique et
         # actoustique / Harpe africaine (Goni) / et des invités (violon /
         # saxophone / Guitare ) Julien Dub / Lucie Andersen / Jordan ».
         # Ajout David (04/12/2026) : « ajoute aussi iris chasles … dans la
-        # liste des invités » puis « précise pour iris voix et danse derviche ».
+        # liste des invités » puis « précise pour iris voix et danse derviche »,
+        # corrige ensuite : « il faut mettre danse de tournoiement au lieu de derviche ».
         # ⚠️ On n'attribue PAS un instrument a chaque invite : l'ordre des deux
         #    listes ne se correspond pas (Lucie Andersen est violoniste, citee
         #    en 2e). « Goni » s'ecrit « n’goni » comme partout sur le site.
@@ -837,7 +838,7 @@ CONTENUS = {
             'Harpe africaine (n’goni)',
             'Et des invités — violon, saxophone, guitare : Julien Dub, '
             'Lucie Andersen et Jordan',
-            'Iris Chasles — voix et danse derviche',
+            'Iris Chasles — voix et danse de tournoiement',
         ],
         resa=RESA_MENSUEL,
         resa_texte='Réserver ma place — Concert ↗',
