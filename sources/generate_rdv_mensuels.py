@@ -797,7 +797,48 @@ CONTENUS = {
     # fondu dans le rendez-vous mensuel du 4 decembre (voir generate_agenda_nid.py
     # et synchro_agenda.py). Meme etat intermediaire : le titre est connu, pas
     # encore le programme complet (horaire du concert, duree, tarif).
-    '2026-12-04': dict(format='Concert David Lesage'),
+    # ⚠️ 04/12/2026 — COMPLETE LE JOUR MEME, sur demande de David (« ajoute mon
+    #    concert de ce soir »). Horaire, tarif et jauge repris de la billetterie
+    #    HelloAsso (« 4 Décembre - 20H- 21H30 - Concert David Lesage - Prix
+    #    Libre », « Prix libre à partir de 20 € », « Quantité limitée ») et
+    #    confirmes par David (« le concert est de 20H a 21H30 »). Le chapeau
+    #    reprend la description de l'evenement dans l'agenda public du Nid.
+    '2026-12-04': dict(
+        type='Concert',
+        titre='Concert David Lesage',
+        horaire='20h00 – 21h30',
+        fin_heure='21:30',
+        prix='Prix libre',
+        sous=('Voix, handpan, harpe africaine — avec Julien Dub, Lucie Andersen '
+              'et Jordan. Dès 20 € · places limitées.'),
+        chapeau='Le rendez-vous mensuel du Nid, ce mois-ci sous forme de concert '
+                'intimiste de David Lesage : handpan, chant et instruments du '
+                'monde. Un voyage sonore en petit comité, dans l’écoute et la '
+                'proximité.',
+        faits=[
+            ('Quand', 'Vendredi 4 décembre 2026, de 20h00 à 21h30', ''),
+            ('Où', 'Le Nid — Paris 20<sup>e</sup>', '29 rue des Orteaux'),
+            ('Tarif', 'Prix libre', 'À partir de 20 €'),
+            ('Jauge', 'Places limitées', 'Réservation en ligne'),
+            ('Invités', 'Julien Dub, Lucie Andersen, Jordan',
+             'Violon, saxophone, guitare'),
+        ],
+        # Les mots de David (04/12/2026) : « Voix handpan electronique et
+        # actoustique / Harpe africaine (Goni) / et des invités (violon /
+        # saxophone / Guitare ) Julien Dub / Lucie Andersen / Jordan ».
+        # ⚠️ On n'attribue PAS un instrument a chaque invite : l'ordre des deux
+        #    listes ne se correspond pas (Lucie Andersen est violoniste, citee
+        #    en 2e). « Goni » s'ecrit « n’goni » comme partout sur le site.
+        au_programme=[
+            'Voix',
+            'Handpan électronique et acoustique',
+            'Harpe africaine (n’goni)',
+            'Et des invités — violon, saxophone, guitare : Julien Dub, '
+            'Lucie Andersen et Jordan',
+        ],
+        resa=RESA_MENSUEL,
+        resa_texte='Réserver ma place — Concert ↗',
+    ),
 }
 
 
