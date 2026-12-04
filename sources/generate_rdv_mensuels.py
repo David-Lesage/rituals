@@ -808,7 +808,7 @@ CONTENUS = {
         titre='Concert David Lesage',
         horaire='20h00 – 21h30',
         fin_heure='21:30',
-        prix='Prix libre',
+        prix='Prix libre à partir de 20 €',
         sous=('Voix, handpan, harpe africaine — avec Julien Dub, Lucie Andersen '
               'et Jordan. Dès 20 € · places limitées.'),
         chapeau='Le rendez-vous mensuel du Nid, ce mois-ci sous forme de concert '

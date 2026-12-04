@@ -17,6 +17,9 @@ Une ligne par demande, avec ses mots. Statuts : `⏳ en cours` · `✅ fait (dat
 | ✅ fait (14/10) | « créé un document google sheet collaboratif … qui permet de suivre le démarchage … pour la version quatuor uniquement » | Fait, 7 onglets, prix et commissions explicites |
 | ✅ fait (14/10) | « fait la liste de tous les festivals suceptible d'etre intertessé en france et en europe » | 77 France + 79 Europe, contacts lus sur les sites officiels, jamais déduits |
 | ⏳ en cours | « est ce qu'un google sheet est le type de document le plus adapté … ou bien as tu une autre proposition » | Réponse donnée dans le chat le 14/10 ; attente de l'arbitrage de David |
+| ✅ fait (04/12) | « ajoute mon concert de ce soir sur le site de resonances productions dans les RDV mensuel » | Commit 2e6d66b, en ligne, vérifié sur la page publique |
+| ✅ fait (04/12) | « créé également un evenement sur facebook le concert est de 20H a 21H30 » / « sur ma page artiste et ma page perso en coorganisateur » | facebook.com/events/1157135040253570 — page artiste organisatrice, profil perso co-organisateur accepté |
+| ⏳ à faire par David | Horaire du 4/12 dans l'agenda Google « Le Nid » (18h30–23h30) ≠ 20h–21h30 | /le-nid se synchronise sur l'agenda chaque nuit |
 
 ## En attente d'une décision de David
 - Les ~40 contacts en `à chercher` : les récupérer un par un (appel / formulaire), ou démarrer avec les 60 et quelques déjà trouvés.
