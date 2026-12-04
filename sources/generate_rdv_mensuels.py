@@ -809,8 +809,8 @@ CONTENUS = {
         horaire='20h00 – 21h30',
         fin_heure='21:30',
         prix='Prix libre à partir de 20 €',
-        sous=('Voix, handpan, harpe africaine — avec Julien Dub, Lucie Andersen '
-              'et Jordan. Dès 20 € · places limitées.'),
+        sous=('Voix, handpan, harpe africaine — avec Julien Dub, Lucie Andersen, '
+              'Jordan et Iris Chasles. Dès 20 € · places limitées.'),
         chapeau='Le rendez-vous mensuel du Nid, ce mois-ci sous forme de concert '
                 'intimiste de David Lesage : handpan, chant et instruments du '
                 'monde. Un voyage sonore en petit comité, dans l’écoute et la '
@@ -820,12 +820,14 @@ CONTENUS = {
             ('Où', 'Le Nid — Paris 20<sup>e</sup>', '29 rue des Orteaux'),
             ('Tarif', 'Prix libre', 'À partir de 20 €'),
             ('Jauge', 'Places limitées', 'Réservation en ligne'),
-            ('Invités', 'Julien Dub, Lucie Andersen, Jordan',
+            ('Invités', 'Julien Dub, Lucie Andersen, Jordan, Iris Chasles',
              'Violon, saxophone, guitare'),
         ],
         # Les mots de David (04/12/2026) : « Voix handpan electronique et
         # actoustique / Harpe africaine (Goni) / et des invités (violon /
         # saxophone / Guitare ) Julien Dub / Lucie Andersen / Jordan ».
+        # Ajout David (04/12/2026) : « ajoute aussi iris chasles … dans la
+        # liste des invités » — instrument non precise, donc non indique.
         # ⚠️ On n'attribue PAS un instrument a chaque invite : l'ordre des deux
         #    listes ne se correspond pas (Lucie Andersen est violoniste, citee
         #    en 2e). « Goni » s'ecrit « n’goni » comme partout sur le site.
@@ -834,7 +836,7 @@ CONTENUS = {
             'Handpan électronique et acoustique',
             'Harpe africaine (n’goni)',
             'Et des invités — violon, saxophone, guitare : Julien Dub, '
-            'Lucie Andersen et Jordan',
+            'Lucie Andersen, Jordan et Iris Chasles',
         ],
         resa=RESA_MENSUEL,
         resa_texte='Réserver ma place — Concert ↗',
