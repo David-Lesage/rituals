@@ -133,7 +133,6 @@ CAL_WEBCAL = ('webcal://calendar.google.com/calendar/ical/'
 
 # --- DEBUT DES DATES SYNCHRONISEES (ecrit par sources/synchro_agenda.py) ---
 EVENTS = [
-    ('2026-12-04', '18:30', '23:30', 'mensuel',  'Concert David Lesage', ''),
     ('2026-12-05', '15:00', '17:00', 'showcase', 'Présentation d’instruments d’exception', ''),
     ('2026-12-06', '16:30', '19:00', 'yoga',     'Atelier de yoga', 'avec Iris Chasles'),
     ('2027-01-10', '16:30', '19:00', 'yoga',     'Atelier de yoga', 'avec Iris Chasles'),
@@ -154,7 +153,6 @@ TYPE_PAR_UID = {
     '70q3gp9jc5hj2bb564qj8b9k75j32b9p6oojgb9gc5i3ic9oc8q64c9g6o': 'yoga',
     '75ijgdpj6hi3ib9h6lhm2b9k6spjebb170o62b9j6gom6dpjc5hm4pj170': 'yoga',
     'c5ij4cj16so6ab9ic8p3ab9k6tgmab9pcgo3ib9lc4rjgcb3cko38cr1c8': 'yoga',
-    'cgrjior26cqj6bb1cosjab9kcco3ib9p6ti6ab9oc4r38ohl70pjiphnco': 'mensuel',
     'cks64e1kcph3cbb1cpj66b9k68r68b9o64s3ebb168qmce3670p38p1ick': 'yoga',
 }
 # --- FIN DES DATES SYNCHRONISEES ---

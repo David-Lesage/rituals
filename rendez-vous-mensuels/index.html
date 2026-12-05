@@ -263,27 +263,6 @@ section[id]{scroll-margin-top:56px}
 @media print{.nm-sub{display:none}}
 /* == fin nav_menu.py == */
 </style>
-<script>
-(function(){
-var F=["2026-12-04T20:30:00Z","2026-12-04T20:30:00Z"],B=[["rdv-programme",[0],0,"block",0,0],["rdv-encarts",[1],0,"",0,0]],n=Date.now(),r=[],i,k,j;
-function passe(x){return Date.parse(F[x])<=n;}
-for(i=0;i<F.length;i++){if(passe(i))r.push('html [data-dt="'+i+'"]{display:none!important}');}
-for(k=0;k<B.length;k++){
-var b=B[k],v=[];
-for(j=0;j<b[1].length;j++){if(!passe(b[1][j]))v.push(b[1][j]);}
-if(!v.length){
-if(b[2])r.push('html [data-dt-bloc="'+b[0]+'"]{display:none!important}');
-if(b[3])r.push('html [data-dt-vide="'+b[0]+'"]{display:'+b[3]+'!important}');
-r.push('html [data-dt-lie="'+b[0]+'"]{display:none!important}');
-}else{
-if(b[5]){for(j=0;j<v.length;j++)r.push('html [data-dt="'+v[j]+'"]{display:'+(j<b[5]?'inline':'none')+'!important}');}
-if(b[4])r.push('html [data-dt="'+v[0]+'"] .dt-sep{display:none!important}');
-}
-}
-if(r.length&&document.head){var s=document.createElement('style');
-s.appendChild(document.createTextNode(r.join('')));document.head.appendChild(s);}
-})();
-</script>
 </head>
 <body id="top">
 
@@ -349,13 +328,13 @@ s.appendChild(document.createTextNode(r.join('')));document.head.appendChild(s);
 <section class="band" id="programme"><div class="wrap">
   <div class="kick">Le programme</div>
   <h2 class="sec-title">Les prochaines dates, en un coup d’œil</h2>
-  <p class="lead">Un rendez-vous est posé en décembre. Le programme du 4 décembre est écrit et la réservation est ouverte. Chaque date ouvre son encart, juste en dessous.</p>
-  <ol class="rdv-list"><li class="rdv-row" data-dt="0" data-dt-fin="2026-12-04T20:30:00Z"><a class="rdv-go" href="#soiree-2026-12-04"><div class="rdv-when"><span class="rdv-day">Vendredi 4 décembre 2026</span><span class="rdv-hours">20h00 – 21h30</span></div><div class="rdv-what"><span class="rdv-type">Concert</span><h3>Concert David Lesage</h3><p class="rdv-sub">Voix, handpan, harpe africaine — avec Julien Dub, Lucie Andersen, Jordan et Iris Chasles. Dès 20 € · places limitées.</p></div><div class="rdv-act"><span class="rdv-price">Prix libre à partir de 20 €</span><span class="btn ghost">En savoir plus</span></div></a></li><li class="dt-vide" data-dt-vide="rdv-programme">Prochaines dates en préparation.</li></ol>
+  <p class="lead">Les prochaines dates seront annoncées ici.</p>
+  <ol class="rdv-list"><li class="dt-vide" data-dt-vide="rdv-programme">Prochaines dates en préparation.</li></ol>
 </div></section>
 
 <div class="divider"></div>
 
-<section class="rdv-block" id="soiree-2026-12-04" data-dt="1" data-dt-fin="2026-12-04T20:30:00Z"><div class="wrap"><div class="kick">Vendredi 4 décembre 2026</div><h2 class="sec-title">Concert David Lesage</h2><p class="lead">Le rendez-vous mensuel du Nid, ce mois-ci sous forme de concert intimiste de David Lesage : handpan, chant et instruments du monde. Un voyage sonore en petit comité, dans l’écoute et la proximité.</p><dl class="rdv-facts"><div><dt>Quand</dt><dd>Vendredi 4 décembre 2026, de 20h00 à 21h30</dd></div><div><dt>Où</dt><dd>Le Nid — Paris 20<sup>e</sup><small>29 rue des Orteaux</small></dd></div><div><dt>Tarif</dt><dd>Prix libre<small>À partir de 20 €</small></dd></div><div><dt>Jauge</dt><dd>Places limitées<small>Réservation en ligne</small></dd></div><div><dt>Invités</dt><dd>Julien Dub, Lucie Andersen, Jordan, Iris Chasles<small>Violon, saxophone, guitare · Iris Chasles : voix et danse de tournoiement</small></dd></div></dl><div class="cta rdv-cta rdv-cta-haut"><a class="btn" href="https://www.helloasso.com/associations/resonances-productions/evenements/les-rdv-mensuels-au-nid" target="_blank" rel="noopener">Réserver ma place ↗</a></div><p class="body"><b>Au programme</b></p><ul class="rdv-ul"><li>Voix</li><li>Handpan électronique et acoustique</li><li>Harpe africaine (n’goni)</li><li>Et des invités — violon, saxophone, guitare : Julien Dub, Lucie Andersen et Jordan</li><li>Iris Chasles — voix et danse de tournoiement</li></ul><div class="cta rdv-cta"><a class="btn" href="https://www.helloasso.com/associations/resonances-productions/evenements/les-rdv-mensuels-au-nid" target="_blank" rel="noopener">Réserver ma place — Concert ↗</a><a class="btn ghost" href="#programme">Revoir les dates &#8594;</a></div></div></section>
+
 
 <a class="totop" href="#top" aria-label="Revenir en haut de la page">↑</a>
 
@@ -388,13 +367,6 @@ s.appendChild(document.createTextNode(r.join('')));document.head.appendChild(s);
   var b=document.querySelector('.totop'); if(!b) return;
   function upd(){ b.classList.toggle('on', window.scrollY>700); }
   upd(); window.addEventListener('scroll',upd,{passive:true});
-})();
-</script>
-<script>
-(function(){
-var n=Date.now(),L=document.querySelectorAll('[data-dt-fin]'),i,e;
-for(i=L.length-1;i>=0;i--){e=L[i];
-if(Date.parse(e.getAttribute('data-dt-fin'))<=n&&e.parentNode)e.parentNode.removeChild(e);}
 })();
 </script>
 
