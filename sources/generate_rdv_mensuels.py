@@ -843,6 +843,73 @@ CONTENUS = {
         resa=RESA_MENSUEL,
         resa_texte='Réserver ma place — Concert ↗',
     ),
+    # 07/12/2026 — mots de David : « le prix est libre a partir de 10€ pour
+    #    la scene ouverte + demander aux gens d'apporter quelque chose a boire
+    #    et a manger a partager » et « Pour le concert de David Lesage et de
+    #    rituals le prix est libre a partir 20€ ». Horaires = ceux de l'agenda
+    #    Google (19h-22h le 5/02, 20h-22h le 23/04).
+    '2027-02-05': dict(
+        type='Scène ouverte',
+        titre='Scène ouverte au Nid',
+        horaire='19h – 22h',
+        fin_heure='22:00',
+        prix='Prix libre à partir de 10 €',
+        sous='Poésie, musique, danse : l’espace est à vous. '
+             'Apportez à boire et à manger à partager.',
+        chapeau='Un espace d’éclosion, ouvert le temps d’une soirée à la poésie, '
+                'à la musique et à la danse.',
+        faits=[
+            ('Quand', 'Vendredi 5 février 2027, de 19h à 22h', ''),
+            ('Où', 'Le Nid — Paris 20<sup>e</sup>', '29 rue des Orteaux'),
+            ('Tarif', 'Prix libre', 'À partir de 10 €'),
+            ('À apporter', 'De quoi boire et manger', 'À partager'),
+        ],
+        au_programme=[
+            'Cabaret &amp; scène ouverte : poésie, musique, danse…',
+            'Un buffet partagé : chacun apporte quelque chose à boire et à '
+            'manger.',
+        ],
+        resa=RESA_MENSUEL,
+        resa_texte='Réserver ma place — Scène ouverte ↗',
+    ),
+    '2027-04-23': dict(
+        type='Concert',
+        titre='Concert David Lesage',
+        horaire='20h – 22h',
+        fin_heure='22:00',
+        prix='Prix libre à partir de 20 €',
+        sous='Concert intimiste de David Lesage au Nid. Places limitées.',
+        chapeau='Le rendez-vous mensuel du Nid, ce mois-ci sous forme de '
+                'concert intimiste de David Lesage.',
+        faits=[
+            ('Quand', 'Vendredi 23 avril 2027, de 20h à 22h', ''),
+            ('Où', 'Le Nid — Paris 20<sup>e</sup>', '29 rue des Orteaux'),
+            ('Tarif', 'Prix libre', 'À partir de 20 €'),
+            ('Jauge', 'Places limitées', 'Réservation en ligne'),
+        ],
+        resa=RESA_MENSUEL,
+        resa_texte='Réserver ma place — Concert ↗',
+    ),
+    # 07/12/2026 — David : « LE 4 juin c'est bien un evenement au nid de
+    #    rituals » ; tarif : « Pour le concert de David Lesage et de rituals le
+    #    prix est libre a partir 20€ ». Horaire = agenda Google (19h30-22h).
+    '2027-06-04': dict(
+        type='Concert',
+        titre='RITUALS au Nid',
+        horaire='19h30 – 22h',
+        fin_heure='22:00',
+        prix='Prix libre à partir de 20 €',
+        sous='Le projet RITUALS en concert au Nid. Places limitées.',
+        chapeau='Le rendez-vous mensuel du Nid, ce mois-ci avec RITUALS.',
+        faits=[
+            ('Quand', 'Vendredi 4 juin 2027, de 19h30 à 22h', ''),
+            ('Où', 'Le Nid — Paris 20<sup>e</sup>', '29 rue des Orteaux'),
+            ('Tarif', 'Prix libre', 'À partir de 20 €'),
+            ('Jauge', 'Places limitées', 'Réservation en ligne'),
+        ],
+        resa=RESA_MENSUEL,
+        resa_texte='Réserver ma place — RITUALS ↗',
+    ),
 }
 
 

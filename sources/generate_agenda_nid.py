@@ -133,23 +133,51 @@ CAL_WEBCAL = ('webcal://calendar.google.com/calendar/ical/'
 
 # --- DEBUT DES DATES SYNCHRONISEES (ecrit par sources/synchro_agenda.py) ---
 EVENTS = [
+    ('2026-12-12', '15:00', '17:00', 'rythme',   'Groupe de pratique rythme calebasse engagé', 'avec David Lesage · sur candidature'),
     ('2027-01-10', '16:30', '19:00', 'yoga',     'Atelier de yoga', 'avec Iris Chasles'),
+    ('2027-01-23', '15:00', '17:00', 'rythme',   'Groupe de pratique rythme calebasse engagé', 'avec David Lesage · sur candidature'),
+    ('2027-01-30', '15:00', '17:00', 'showcase', 'Présentation d’instruments d’exception', ''),
+    ('2027-02-05', '19:00', '22:00', 'mensuel',  'Rendez-vous mensuel au Nid — Scène ouverte', 'scène ouverte'),
+    ('2027-02-06', '15:00', '17:00', 'rythme',   'Groupe de pratique rythme calebasse engagé', 'avec David Lesage · sur candidature'),
     ('2027-02-07', '16:30', '19:00', 'yoga',     'Atelier de yoga', 'avec Iris Chasles'),
+    ('2027-02-27', '15:00', '17:00', 'showcase', 'Présentation d’instruments d’exception', ''),
     ('2027-03-07', '16:30', '19:00', 'yoga',     'Atelier de yoga', 'avec Iris Chasles'),
+    ('2027-03-14', '15:00', '17:00', 'showcase', 'Présentation d’instruments d’exception', ''),
+    ('2027-03-20', '15:00', '17:00', 'rythme',   'Groupe de pratique rythme calebasse engagé', 'avec David Lesage · sur candidature'),
+    ('2027-04-03', '15:00', '17:00', 'rythme',   'Groupe de pratique rythme calebasse engagé', 'avec David Lesage · sur candidature'),
     ('2027-04-04', '16:30', '19:00', 'yoga',     'Atelier de yoga', 'avec Iris Chasles'),
+    ('2027-04-23', '20:00', '22:00', 'mensuel',  'Concert David Lesage', ''),
+    ('2027-04-24', '15:00', '17:00', 'showcase', 'Présentation d’instruments d’exception', ''),
     ('2027-05-02', '16:30', '19:00', 'yoga',     'Atelier de yoga', 'avec Iris Chasles'),
+    ('2027-05-22', '15:00', '17:00', 'showcase', 'Présentation d’instruments d’exception', ''),
+    ('2027-06-04', '19:30', '22:00', 'mensuel',  'RITUALS au Nid', ''),
     ('2027-06-06', '16:30', '19:00', 'yoga',     'Atelier de yoga', 'avec Iris Chasles'),
+    ('2027-06-27', '15:00', '17:00', 'showcase', 'Présentation d’instruments d’exception', ''),
 ]
 
 #: identifiant Google -> type. Memoire qui survit aux
 #: renommages ET aux deplacements. Ecrite par la synchro.
 TYPE_PAR_UID = {
+    '60ojaob664o32bb574p3ib9k6di68bb160sm2bb1c9j3apb56or3ie1j74': 'rythme',
     '61j3ic9p74smabb66spm6b9k6com4bb16kpmcbb171i34ohmcko3gcr568': 'yoga',
+    '6lij4pb4cphj8bb2c4r3eb9kcks3gbb1cdijcb9lcos68oj46ti3copj74': 'rythme',
     '6sq3gcpgc5gjeb9lc8s3cb9k6ksj6b9p74rjcbb565h3acb5cpj64d1g6s': 'yoga',
+    '6thjgob661i62b9lcdi30b9k6phjabb26thjcbb4cpij6chp68qm8d1n6s': 'rythme',
     '70q3gp9jc5hj2bb564qj8b9k75j32b9p6oojgb9gc5i3ic9oc8q64c9g6o': 'yoga',
     '75ijgdpj6hi3ib9h6lhm2b9k6spjebb170o62b9j6gom6dpjc5hm4pj170': 'yoga',
+    '7iu89630ne2llo0441qkhsjvj8': 'showcase',
     'c5ij4cj16so6ab9ic8p3ab9k6tgmab9pcgo3ib9lc4rjgcb3cko38cr1c8': 'yoga',
+    'c9ijio9n68s3gbb264qjab9k6cpm6bb275gm4bb6c8q34cpi6go6ce9pc8': 'mensuel',
+    'cdgjiob46kqmabb66kojcb9k6tijab9o70omab9n6pi3eohi68q64pj274': 'rythme',
+    'ckr62cj26pi6ab9g6li3eb9kc8pm6bb16gq66b9jcdij8or3ckr66opg6c': 'rythme',
     'cks64e1kcph3cbb1cpj66b9k68r68b9o64s3ebb168qmce3670p38p1ick': 'yoga',
+    'g7op0p9rotohfu0rumicpeg85k': 'showcase',
+    'h34rov36t6jp1jsr118iuqf0jo': 'mensuel',
+    'i8cfshgn5h8qp7315vsohknl28': 'showcase',
+    'qctiuqtuftftnfq7ftqt0d3b5o': 'showcase',
+    's98qspg2pfjbd01gns8ctl0468': 'showcase',
+    'scdc7ot1h1856br04mm6svhdlc': 'mensuel',
+    'vvieo1n2rssgikf3ukk6pd5rqk': 'showcase',
 }
 # --- FIN DES DATES SYNCHRONISEES ---
 

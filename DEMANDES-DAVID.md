@@ -24,6 +24,15 @@ Une ligne par demande, avec ses mots. Statuts : `⏳ en cours` · `✅ fait (dat
 | ✅ fait (04/12) | « partage aussi sur les groupes de handpan parisiens » | Publié depuis le profil perso dans « Handpan Paris » et « Handpan Paris et Ile de France » |
 | ⏳ à faire par David | Horaire du 4/12 dans l'agenda Google « Le Nid » (18h30–23h30) ≠ 20h–21h30 | /le-nid se synchronise sur l'agenda chaque nuit |
 
+## 07/12/2026
+
+| Statut | La demande | Où ça en est |
+|---|---|---|
+| ✅ fait (07/12) | « met a jour tous les évenements du google agenda du Nid sur le site (nous avons mis des evenements jusqu'a Juin » | 14 dates ajoutées (calebasse, présentations, RDV mensuels) ; titres « Atelier calebasse » et « Rdv mensuel au Nid » rattachés |
+| ✅ fait (07/12) | « LE 4 juin c'est bien un evenement au nid de rituals » | « RITUALS au Nid » sur /le-nid et /rendez-vous-mensuels |
+| ⏳ en cours | « Met a jour également la billetterie sur hello asso … prix libre a partir de 10€ pour la scene ouverte + demander aux gens d'apporter quelque chose a boire et a manger a partager » | Site fait ; HelloAsso en cours |
+| ⏳ en cours | « Pour le concert de David Lesage et de rituals le prix est libre a partir a partir 20€ » | Site fait (23/04 et 04/06) ; HelloAsso en cours |
+
 ## En attente d'une décision de David
 - Les ~40 contacts en `à chercher` : les récupérer un par un (appel / formulaire), ou démarrer avec les 60 et quelques déjà trouvés.
 - Le chiffrage des cotisations GUSO par le comptable : tant qu'il manque, « par musicien » reste un montant BRUT.

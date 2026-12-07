@@ -268,6 +268,23 @@ CORRESPONDANCE = {
          'avec David Lesage · sur candidature'),
     'Présentation d’instruments d’exception — Le Nid':
         ('showcase', 'Présentation d’instruments d’exception', ''),
+    # 07/12/2026 — David : « met a jour tous les évenements du google agenda du
+    #    Nid sur le site (nous avons mis des evenements jusqu'a Juin ».
+    #    Les nouvelles seances de calebasse portent le titre « Atelier
+    #    calebasse » dans l'agenda : meme rattachement que le groupe de
+    #    pratique (meme mecanisme que le renommage des ateliers de yoga).
+    #    Le libelle du site reste celui tranche le 17/08 tant que David ne dit
+    #    pas autre chose.
+    'Atelier calebasse':
+        ('rythme', 'Groupe de pratique rythme calebasse engagé',
+         'avec David Lesage · sur candidature'),
+    #    Le rendez-vous du 4 juin 2027 porte un titre court sans format.
+    #    David, 07/12/2026 : « LE 4 juin c'est bien un evenement au nid de
+    #    rituals ». ⚠️ Si ce titre court est reutilise pour une autre soiree,
+    #    elle s'afficherait « RITUALS au Nid » : changer la cle ou le titre
+    #    dans l'agenda.
+    'Rdv mensuel au Nid':
+        ('mensuel', 'RITUALS au Nid', ''),
 }
 
 #: les titres qu'on IGNORE VOLONTAIREMENT, avec la raison. Ils ne sont pas
