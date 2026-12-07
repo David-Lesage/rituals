@@ -645,6 +645,7 @@ JS = r"""<script>
     ['prenom','Merci d’indiquer ton prénom.'],
     ['nom','Merci d’indiquer ton nom.'],
     ['email','Merci d’indiquer une adresse email — c’est par là que David te répondra.'],
+    ['telephone','Merci d’indiquer ton numéro : David te rappelle pour en parler.'],
     ['niveau','Merci de choisir ton niveau : il n’y a pas de mauvaise réponse.'],
     ['souhait','Merci de dire si tu veux commencer par un cours d’essai ou t’engager sur 6 cours.'],
     ['motivation','Merci d’écrire quelques lignes : c’est le cœur de ton message.']
@@ -680,10 +681,9 @@ JS = r"""<script>
     L.push('Prénom : '+val('prenom'));
     L.push('Nom : '+val('nom'));
     L.push('Email : '+val('email'));
-    L.push('Téléphone : '+(val('telephone')||'(non renseigné)'));
+    L.push('Téléphone : '+val('telephone'));
     L.push('Niveau : '+val('niveau'));
     L.push('Je souhaite : '+val('souhait'));
-    L.push('Disponibilités : '+(val('dispos')||'(non renseignées)'));
     L.push('');
     L.push('Ce qui me donne envie d’en faire partie :');
     L.push(val('motivation'));
@@ -938,14 +938,14 @@ def build_html(sizes):
     A("""
 <section class="blk appel" id="appel"><div class="wrap">
   <div class="badge">""" + theme_chaleur.ic('calebasse') + """<span>Groupe de pratique · engagement sur 6 cours</span></div>
-  <h2>Rejoindre le groupe de pratique calebasse</h2>
+  <h2>Le groupe de pratique calebasse</h2>
 
   <div class="letter">
-    <p class="big">Et si on créait un groupe de pratique calebasse ?</p>
-    <p>Plusieurs personnes passées par mes ateliers m’ont dit la même chose : elles voulaient
-    continuer. Pas seulement garder le souvenir d’un bel après-midi — une pratique qui s’installe,
-    qui creuse, qui progresse. J’ai envie de leur répondre oui.</p>
-    <p>Alors je propose un <b>groupe de pratique régulier à Paris</b> : une progression dans la
+    <p class="big">Le groupe de pratique calebasse est lancé.</p>
+    <p>Il est né d’une demande : plusieurs personnes passées par mes ateliers voulaient continuer.
+    Pas seulement garder le souvenir d’un bel après-midi — une pratique qui s’installe, qui creuse,
+    qui progresse. Le groupe est aujourd’hui constitué, et il reste possible de le rejoindre.</p>
+    <p>Le principe : un <b>groupe de pratique régulier à Paris</b>, une progression dans la
     durée, à la fois collective et personnelle. On se retrouve au Nid et on s’engage sur
     <b>6 cours de 2 heures</b> — un engagement que l’on peut ensuite <b>reconduire</b>. Le groupe
     se connaît, on ne repart pas de zéro à chaque fois — et c’est précisément là que le rythme
@@ -1077,8 +1077,8 @@ def build_html(sizes):
         <span class="err" role="alert"></span>
       </div>
       <div class="f">
-        <label for="c-tel">Téléphone <span class="hint inl">(pour que David te rappelle)</span></label>
-        <input id="c-tel" name="telephone" type="tel" autocomplete="tel">
+        <label for="c-tel">Téléphone <span class="req">*</span> <span class="hint inl">(pour que David te rappelle)</span></label>
+        <input id="c-tel" name="telephone" type="tel" autocomplete="tel" required>
         <span class="err" role="alert"></span>
       </div>
     </div>
@@ -1107,12 +1107,6 @@ def build_html(sizes):
       </div>
       <span class="err" role="alert"></span>
     </fieldset>
-
-    <div class="f">
-      <label for="c-dispos">Tes disponibilités <span class="hint">facultatif — quels jours, quels créneaux te vont le mieux ?</span></label>
-      <input id="c-dispos" name="dispos" type="text" placeholder="Ex. : samedi après-midi, ou dimanche matin">
-      <span class="err" role="alert"></span>
-    </div>
 
     <div class="f">
       <label for="c-motiv">Ce qui te donne envie d’en faire partie <span class="req">*</span>
