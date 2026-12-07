@@ -31,8 +31,10 @@ Une ligne par demande, avec ses mots. Statuts : `⏳ en cours` · `✅ fait (dat
 | ✅ fait (07/12) | « met a jour tous les évenements du google agenda du Nid sur le site (nous avons mis des evenements jusqu'a Juin » | 14 dates ajoutées (calebasse, présentations, RDV mensuels) ; titres « Atelier calebasse » et « Rdv mensuel au Nid » rattachés |
 | ✅ fait (07/12) | « LE 4 juin c'est bien un evenement au nid de rituals » | « RITUALS au Nid » sur /le-nid et /rendez-vous-mensuels |
 | ⏳ en cours | « Met a jour également la billetterie sur hello asso … prix libre a partir de 10€ pour la scene ouverte + demander aux gens d'apporter quelque chose a boire et a manger a partager » | Site fait ; HelloAsso en cours |
-| ⏳ en cours | « Pour le concert de David Lesage et de rituals le prix est libre a partir a partir 20€ » | Site fait (23/04 et 04/06) ; HelloAsso en cours |
+| ⏳ en cours | « Pour le concert de David Lesage et de rituals le prix est libre a partir a partir 20€ » | ✅ fait (08/12) : site + HelloAsso en ligne, vérifiés |
 
+| ⏳ en cours | « un cours de calebasse d'essais c'est 55€ » | ✅ article HelloAsso en ligne (08/12, vérifié) ; page /rythme-calebasse prête en local, attend « mets en ligne » |
+| ⏳ en cours | « comment pourrait on faire pour automatiser la communication autour des évenements au nid ? » … « publier régulierement avant les évenements » (WhatsApp + réseaux) « pour que les evenements se remplissent » | Proposition faite le 08/12 ; attend les infos de David sur ses canaux |
 ## En attente d'une décision de David
 - Les ~40 contacts en `à chercher` : les récupérer un par un (appel / formulaire), ou démarrer avec les 60 et quelques déjà trouvés.
 - Le chiffrage des cotisations GUSO par le comptable : tant qu'il manque, « par musicien » reste un montant BRUT.

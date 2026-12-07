@@ -87,9 +87,8 @@ Sources du contenu :
    verif_site), puis on paie sur HelloAsso. Le formulaire reste, en moyen de
    contact SECONDAIRE (« laisse un message, il te rappelle ») ; son ancre
    `id="candidature"` est gardee car /le-nid y renvoie (« Rejoindre le groupe »).
-   ⚠️ PRIX DU COURS D'ESSAI : aucun article « essai » dans la boutique HelloAsso
-   au 07/12/2026 → la page dit « payant » SANS montant. A completer quand David
-   le donne. Les dates : TOUTES les seances `rythme` a venir de l'agenda
+   PRIX DU COURS D'ESSAI : 55 € (mots de David, 08/12/2026), article
+   « Cours d'essai — Groupe Rythme Calebasse » cree le 08/12 dans la boutique. Les dates : TOUTES les seances `rythme` a venir de l'agenda
    (voir `seances_groupe()`), plus aucune liste ecrite a la main.
 
 Usage : python3 sources/generate_rythme.py   (depuis la racine du depot)
@@ -824,9 +823,9 @@ def build_html(sizes):
 <html lang="fr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rejoindre le groupe de pratique du rythme à la calebasse, à Paris · Résonances Productions</title>
-<meta name="description" content="Un groupe de pratique de calebasse au Nid (Paris 20ᵉ) avec David Lesage : engagement sur 6 cours de 2 h, reconductible, 330 €. Un cours d’essai payant possible pour se décider. Instrument fourni, aucun prérequis musical. Ailleurs, l’atelier de rythme se déplace sur demande.">
+<meta name="description" content="Un groupe de pratique de calebasse au Nid (Paris 20ᵉ) avec David Lesage : engagement sur 6 cours de 2 h, reconductible, 330 €. Un cours d’essai à 55 € possible pour se décider. Instrument fourni, aucun prérequis musical. Ailleurs, l’atelier de rythme se déplace sur demande.">
 <meta property="og:title" content="Rejoindre le groupe de pratique du rythme à la calebasse, à Paris">
-<meta property="og:description" content="Un groupe de pratique de calebasse au Nid (Paris 20ᵉ), avec David Lesage : 6 cours de 2 h, reconductible, 330 €. Un cours d’essai payant possible. Instrument fourni, aucun prérequis musical.">
+<meta property="og:description" content="Un groupe de pratique de calebasse au Nid (Paris 20ᵉ), avec David Lesage : 6 cours de 2 h, reconductible, 330 €. Un cours d’essai à 55 € possible. Instrument fourni, aucun prérequis musical.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.resonancesproductions.org/rythme-calebasse">
 <meta property="og:image" content="https://www.resonancesproductions.org/img/rythme-calebasse/cercle-calebasses-{ogw}.jpg">
@@ -874,7 +873,7 @@ def build_html(sizes):
     <div class="badge">""" + theme_chaleur.ic('calebasse') + """<span>Groupe de pratique calebasse</span></div>
     <p><b>Un groupe de pratique de calebasse se retrouve au Nid, à Paris</b>, avec David Lesage :
     on s’engage sur <b>6 cours de 2 heures</b>, et l’engagement est <b>reconductible</b>.
-    Pas sûr·e de toi ? <b>Un cours d’essai, payant, est possible</b> pour te décider.</p>
+    Pas sûr·e de toi ? <b>Un cours d’essai, à 55 €, est possible</b> pour te décider.</p>
     <p class="small">Pour rejoindre le groupe, on commence par <b>un appel à David</b>, qui valide
     avec toi la possibilité de t’y joindre. Vous cherchez plutôt un atelier pour un festival, un
     événement ou un cercle que vous réunissez vous-même ? C’est
@@ -968,7 +967,7 @@ def build_html(sizes):
     <div class="fact"><div class="k">Où</div><div class="v">Le Nid, Paris 20<sup>e</sup><small>29 rue des Orteaux</small></div></div>
     <div class="fact"><div class="k">Engagement</div><div class="v">6 cours de 2 h<small>reconductible</small></div></div>
     <div class="fact"><div class="k">Participation</div><div class="v">330 €<small>pour les 6 cours de 2 h</small></div></div>
-    <div class="fact"><div class="k">Pour essayer</div><div class="v">1 cours d’essai<small>payant, pour te décider</small></div></div>
+    <div class="fact"><div class="k">Pour essayer</div><div class="v">1 cours d’essai<small>55 €, pour te décider</small></div></div>
     <div class="fact"><div class="k">Niveau</div><div class="v">Tous<small>débutant compris, aucun prérequis musical</small></div></div>
     <div class="fact"><div class="k">Instrument</div><div class="v">Fourni<small>une calebasse, un tapis, deux œufs</small></div></div>
   </div>
@@ -994,7 +993,7 @@ def build_html(sizes):
       <li><b>Appelle David</b> au <a href="tel:+33610733152" style="color:var(--gold2);text-decoration:underline;text-decoration-color:rgba(216,178,90,.45);text-underline-offset:3px">06 10 73 31 52</a> : vous validez
       ensemble la possibilité de rejoindre le groupe, et s’il vaut mieux commencer par un cours
       d’essai.</li>
-      <li><b>Un cours d’essai, si tu veux te décider</b> : il est payant et se règle sur la même
+      <li><b>Un cours d’essai, si tu veux te décider</b> (55 €) : il se règle sur la même
       boutique HelloAsso que les 6 cours.</li>
       <li><b>Tu règles ton engagement</b> — 330 € pour 6 cours de 2 h — sur la boutique HelloAsso
       de l’association.</li>
@@ -1101,7 +1100,7 @@ def build_html(sizes):
         <span class="hint">Rien n’est engagé à ce stade : David en parle avec toi avant tout paiement.</span>
       </legend>
       <div class="opts">
-        <label class="opt"><input type="radio" name="souhait" value="Commencer par un cours d’essai (payant)" required> Commencer par un cours d’essai (payant)</label>
+        <label class="opt"><input type="radio" name="souhait" value="Commencer par un cours d’essai (55 €)" required> Commencer par un cours d’essai (55 €)</label>
         <label class="opt"><input type="radio" name="souhait" value="M’engager directement sur 6 cours"> M’engager directement sur 6 cours</label>
         <label class="opt"><input type="radio" name="souhait" value="Je ne sais pas encore, j’aimerais en parler"> Je ne sais pas encore, j’aimerais en parler</label>
       </div>
