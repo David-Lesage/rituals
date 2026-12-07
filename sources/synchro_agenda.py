@@ -263,9 +263,12 @@ CORRESPONDANCE = {
     # ⚠️ « Groupe de pratique », et surtout PAS « atelier » : David a tranche le
     #    17/08/2026, ces rendez-vous ne sont pas ouverts a la seance, on les
     #    rejoint sur candidature. Le libelle et le bouton en dependent.
+    # 07/12/2026 — nouveau modele (David) : engagement sur 6 cours de 2 h,
+    #    reconductible, cours d'essai payant ; on rejoint en appelant David.
+    #    « sur candidature » est devenu faux, le libelle suit.
     'Groupe de pratique rythme calebasse engagé — Le Nid':
-        ('rythme', 'Groupe de pratique rythme calebasse engagé',
-         'avec David Lesage · sur candidature'),
+        ('rythme', 'Groupe de pratique calebasse',
+         'avec David Lesage · engagement 6 cours'),
     'Présentation d’instruments d’exception — Le Nid':
         ('showcase', 'Présentation d’instruments d’exception', ''),
     # 07/12/2026 — David : « met a jour tous les évenements du google agenda du
@@ -276,8 +279,8 @@ CORRESPONDANCE = {
     #    Le libelle du site reste celui tranche le 17/08 tant que David ne dit
     #    pas autre chose.
     'Atelier calebasse':
-        ('rythme', 'Groupe de pratique rythme calebasse engagé',
-         'avec David Lesage · sur candidature'),
+        ('rythme', 'Groupe de pratique calebasse',
+         'avec David Lesage · engagement 6 cours'),
     #    Le rendez-vous du 4 juin 2027 porte un titre court sans format.
     #    David, 07/12/2026 : « LE 4 juin c'est bien un evenement au nid de
     #    rituals ». ⚠️ Si ce titre court est reutilise pour une autre soiree,

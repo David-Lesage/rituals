@@ -74,6 +74,24 @@ Sources du contenu :
    « rejoindre le groupe » — pour que la meme chose soit reconnaissable des
    deux cotes. Ne pas reinventer un autre nom.
 
+🚨 NOUVEAU MODELE DU 07/12/2026 — REMPLACE CE QUI PRECEDE SUR LE FORMAT ET LE TARIF.
+   Mots de David : « je propose un groupe de pratique de calebasse avec un
+   engagement sur 6 cours reconductible avec 1 cours d'essais possible payant
+   pour se decider . pour rejoindre les cours il faut me contacter pour
+   valider la possiblite par telephone : le lien de paiement est ici
+   https://www.helloasso.com/associations/resonances-productions/boutiques/cours-prive-et-stages-avec-david-lesage
+   (330€ pour 6 cours de 2H) »
+   Consequences : plus d'« appel a candidature », plus de « 1 par mois », plus
+   d'« un an », plus de « 330 € les 6 mois / 55 € payable en 3 fois ». On
+   rejoint en APPELANT David (numero deja publie sur le site, autorise dans
+   verif_site), puis on paie sur HelloAsso. Le formulaire reste, en moyen de
+   contact SECONDAIRE (« laisse un message, il te rappelle ») ; son ancre
+   `id="candidature"` est gardee car /le-nid y renvoie (« Rejoindre le groupe »).
+   ⚠️ PRIX DU COURS D'ESSAI : aucun article « essai » dans la boutique HelloAsso
+   au 07/12/2026 → la page dit « payant » SANS montant. A completer quand David
+   le donne. Les dates : TOUTES les seances `rythme` a venir de l'agenda
+   (voir `seances_groupe()`), plus aucune liste ecrite a la main.
+
 Usage : python3 sources/generate_rythme.py   (depuis la racine du depot)
 """
 
@@ -582,12 +600,12 @@ JS = r"""<script>
   window.addEventListener('resize',function(){ if(window.innerWidth>860) set(false); });
 })();
 
-/* Formulaire de candidature -------------------------------------------
+/* Formulaire de message (moyen de contact secondaire) ------------------
    Le site est STATIQUE (HTML sur Vercel) : aucun serveur ne peut recevoir
    les reponses. Le bouton compose donc un email pre-rempli (mailto) que la
    personne envoie depuis sa propre messagerie. Le texte compose reste
    affiche a l'ecran avec un bouton « Copier » : si aucun logiciel de mail
-   ne s'ouvre, la candidature n'est pas perdue.
+   ne s'ouvre, le message n'est pas perdu.
    Sans JavaScript : le formulaire garde son action mailto native et le
    <noscript> indique quoi ecrire. -------------------------------------- */
 (function(){
@@ -628,8 +646,8 @@ JS = r"""<script>
     ['nom','Merci d’indiquer ton nom.'],
     ['email','Merci d’indiquer une adresse email — c’est par là que David te répondra.'],
     ['niveau','Merci de choisir ton niveau : il n’y a pas de mauvaise réponse.'],
-    ['rythme','Merci de choisir le rythme qui te conviendrait le mieux.'],
-    ['motivation','Merci d’écrire quelques lignes : c’est le cœur de ta candidature.']
+    ['souhait','Merci de dire si tu veux commencer par un cours d’essai ou t’engager sur 6 cours.'],
+    ['motivation','Merci d’écrire quelques lignes : c’est le cœur de ton message.']
   ];
 
   f.addEventListener('submit',function(ev){
@@ -649,30 +667,30 @@ JS = r"""<script>
     }
     if(errs){
       summary.textContent = errs===1
-        ? 'Il reste 1 champ à compléter avant d’envoyer ta candidature.'
-        : 'Il reste '+errs+' champs à compléter avant d’envoyer ta candidature.';
+        ? 'Il reste 1 champ à compléter avant d’envoyer ton message.'
+        : 'Il reste '+errs+' champs à compléter avant d’envoyer ton message.';
       summary.classList.add('on');
       if(first) first.focus();
       return;
     }
 
     var L=[];
-    L.push('Candidature — groupe de pratique calebasse (Paris)');
+    L.push('Groupe de pratique calebasse (Paris) — message pour David');
     L.push('');
     L.push('Prénom : '+val('prenom'));
     L.push('Nom : '+val('nom'));
     L.push('Email : '+val('email'));
     L.push('Téléphone : '+(val('telephone')||'(non renseigné)'));
     L.push('Niveau : '+val('niveau'));
-    L.push('Rythme souhaité : '+val('rythme'));
+    L.push('Je souhaite : '+val('souhait'));
     L.push('Disponibilités : '+(val('dispos')||'(non renseignées)'));
     L.push('');
-    L.push('Pourquoi je veux en faire partie :');
+    L.push('Ce qui me donne envie d’en faire partie :');
     L.push(val('motivation'));
     L.push('');
     L.push('— Envoyé depuis resonancesproductions.org/rythme-calebasse');
     var body=L.join('\n');
-    var subject='Candidature — groupe de pratique calebasse — '+val('prenom')+' '+val('nom');
+    var subject='Groupe de pratique calebasse — '+val('prenom')+' '+val('nom');
     var url='mailto:'+DEST+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
 
     out.value='À : '+DEST+'\nObjet : '+subject+'\n\n'+body;
@@ -705,45 +723,90 @@ JS = r"""<script>
 
 
 # --------------------------------------------------------------------------- #
-# LES TROIS RENDEZ-VOUS DU GROUPE DE PRATIQUE  —  ET LEUR DISPARITION AUTOMATIQUE
+# LES SEANCES DU GROUPE DE PRATIQUE  —  LUES DANS L'AGENDA, PAS ECRITES ICI
 # --------------------------------------------------------------------------- #
-# Ils etaient ecrits en dur dans le gabarit HTML plus bas. Ils vivent maintenant
-# ICI, en une seule liste : c'est ce qui permet de leur attacher une heure de
-# FIN, donc de les faire disparaitre tout seuls une fois passes (mecanisme et
-# limites : `sources/dates_a_venir.py` — c'est une RUSTINE, pas la solution).
-#
-# ⚠️ CES TROIS DATES DOIVENT RESTER ACCORDEES A `EVENTS` (type `rythme`) DANS
-#    `sources/generate_agenda_nid.py` : ce sont les memes rendez-vous, annonces
-#    a deux endroits. Elles y sont a 10:00-12:00, 15:00-17:00 et 15:00-17:00 —
-#    les memes heures de fin que ci-dessous.
-#
-# (date ISO, le jour en clair, l'horaire affiche, l'heure de FIN)
-RDV_GROUPE = (
-    ('2026-09-20', 'Dimanche 20 septembre 2026', '10 h – 12 h', '12:00'),
-    ('2026-10-17', 'Samedi 17 octobre 2026', '15 h – 17 h', '17:00'),
-    ('2026-11-15', 'Dimanche 15 novembre 2026', '15 h – 17 h', '17:00'),
-)
+# ⚠️ CORRECTION DU 07/12/2026 — POURQUOI LA PAGE N'AFFICHAIT PLUS AUCUNE DATE.
+#    Les dates vivaient dans une liste ecrite a la main (`RDV_GROUPE` : 20/09,
+#    17/10, 15/11/2026). Elles etaient toutes passees, donc toutes masquees par
+#    `dates_a_venir`, et la page affichait « Prochaines dates en preparation »
+#    alors que l'agenda Google du Nid annoncait deja les seances « Atelier
+#    calebasse » de decembre a avril. Le commentaire « ces trois dates doivent
+#    rester accordees a EVENTS » demandait un alignement A LA MAIN que
+#    personne n'a fait.
+#    DESORMAIS : les dates sont LUES dans `EVENTS` de `generate_agenda_nid.py`
+#    (lignes de type `rythme`), donc dans l'agenda Google apres synchronisation
+#    nocturne — meme methode que `generate_trio.py`. Lecture en TEXTE : importer
+#    ce module reecrirait /le-nid. Toutes les seances a venir sont affichees ;
+#    une seance passee disparait seule (`dates_a_venir`).
+#    Pour qu'une seance apparaisse ici, il suffit qu'elle soit reconnue comme
+#    `rythme` par `synchro_agenda.py` (table CORRESPONDANCE, etiquette
+#    `#rythme` dans la description Google, ou identite Google).
+_SRC_AGENDA = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                           'generate_agenda_nid.py')
+_MOTIF_EVENT = re.compile(
+    r"\('(\d{4}-\d{2}-\d{2})',\s*'(\d\d:\d\d)',\s*'(\d\d:\d\d)',\s*'([a-z]+)'")
+_JOURS = ('Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche')
+_MOIS = ('janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août',
+         'septembre', 'octobre', 'novembre', 'décembre')
+
+
+def _heure(h):
+    """'15:00' -> '15 h', '10:30' -> '10 h 30'."""
+    hh, mm = h.split(':')
+    return '%d h' % int(hh) + ('' if mm == '00' else ' ' + mm)
+
+
+def seances_groupe():
+    """Les seances `rythme` de l'agenda : [(date, debut, fin), ...], triees.
+
+    Abandon franc si le motif de lecture ne mord plus du tout sur EVENTS :
+    mieux vaut un build rouge qu'une page muette.
+    """
+    with open(_SRC_AGENDA, encoding='utf-8') as f:
+        texte = f.read()
+    lignes = _MOTIF_EVENT.findall(texte)
+    if not lignes:
+        raise SystemExit('!! ABANDON : aucune ligne lue dans EVENTS de '
+                         'generate_agenda_nid.py (le motif ne mord plus). '
+                         'Page /rythme-calebasse NON ecrite.')
+    vues = set()
+    out = []
+    for iso, h1, h2, typ in sorted(lignes):
+        if typ != 'rythme' or iso in vues:
+            continue
+        vues.add(iso)
+        out.append((dt.date.fromisoformat(iso), h1, h2))
+    return out
+
 
 #: le registre des dates de CETTE page. Remis a neuf par `build_html()`.
 REG = dates_a_venir.Registre()
 
-#: ce que la page affiche quand les trois dates sont passees. Sans lui,
-#: « Les prochains rendez-vous du groupe » surmonterait une grille vide.
+#: ce que la page affiche quand toutes les seances sont passees. Sans lui,
+#: « Les prochaines seances du groupe » surmonterait une grille vide.
 EN_PREPARATION = 'Prochaines dates en préparation.'
 
 
 def dates_groupe():
-    """La grille des trois rendez-vous, plus son message de repli (invisible)."""
-    dates_a_venir_declare = REG.declare('rythme-dates', repli='block')
-    del dates_a_venir_declare  # le conteneur `.dates` n'a pas besoin d'attribut
-    lignes = ''.join(
-        '      <div class="date"%s>\n'
-        '        <div class="d">%s</div>\n'
-        '        <div class="h">%s</div>\n'
-        '        <div class="tag">Groupe de pratique engagé</div>\n'
-        '      </div>\n'
-        % (REG.date('rythme-dates', dt.date.fromisoformat(iso), fin), jour, heure)
-        for iso, jour, heure, fin in RDV_GROUPE)
+    """La grille des seances a venir, plus son message de repli (invisible).
+
+    Les seances deja passees AU MOMENT DU BUILD ne sont pas ecrites du tout ;
+    celles qui passent ensuite sont masquees par le navigateur.
+    """
+    REG.declare('rythme-dates', repli='block')
+    maintenant = dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ')
+    lignes = ''
+    for jour, h1, h2 in seances_groupe():
+        if dates_a_venir.fin_utc(jour, h2) <= maintenant:
+            continue
+        lignes += (
+            '      <div class="date"%s>\n'
+            '        <div class="d">%s %d %s %d</div>\n'
+            '        <div class="h">%s – %s</div>\n'
+            '        <div class="tag">Groupe de pratique calebasse</div>\n'
+            '      </div>\n'
+            % (REG.date('rythme-dates', jour, h2), _JOURS[jour.weekday()],
+               jour.day, _MOIS[jour.month - 1], jour.year, _heure(h1), _heure(h2)))
     return ('    <div class="dates">\n' + lignes
             + '      <p%s>%s</p>\n' % (REG.repli('rythme-dates'), EN_PREPARATION)
             + '    </div>')
@@ -761,9 +824,9 @@ def build_html(sizes):
 <html lang="fr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rejoindre le groupe de pratique du rythme à la calebasse, à Paris · Résonances Productions</title>
-<meta name="description" content="Appel à candidature : un groupe de pratique engagé se retrouve au Nid (Paris 20ᵉ) avec David Lesage, un rendez-vous de 2 h par mois pendant un an. Instrument fourni, aucun prérequis musical, environ 4 places — on peut rejoindre le groupe à tout moment. Ailleurs, l’atelier de rythme se déplace sur demande.">
+<meta name="description" content="Un groupe de pratique de calebasse au Nid (Paris 20ᵉ) avec David Lesage : engagement sur 6 cours de 2 h, reconductible, 330 €. Un cours d’essai payant possible pour se décider. Instrument fourni, aucun prérequis musical. Ailleurs, l’atelier de rythme se déplace sur demande.">
 <meta property="og:title" content="Rejoindre le groupe de pratique du rythme à la calebasse, à Paris">
-<meta property="og:description" content="Appel à candidature : un groupe de pratique engagé, au Nid (Paris 20ᵉ), avec David Lesage. Un rendez-vous de 2 h par mois pendant un an, instrument fourni, aucun prérequis musical, environ 4 places. On peut le rejoindre à tout moment.">
+<meta property="og:description" content="Un groupe de pratique de calebasse au Nid (Paris 20ᵉ), avec David Lesage : 6 cours de 2 h, reconductible, 330 €. Un cours d’essai payant possible. Instrument fourni, aucun prérequis musical.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.resonancesproductions.org/rythme-calebasse">
 <meta property="og:image" content="https://www.resonancesproductions.org/img/rythme-calebasse/cercle-calebasses-{ogw}.jpg">
@@ -808,20 +871,19 @@ def build_html(sizes):
   rythme par la sensation avant d’y entrer par la théorie.</p>
 
   <div class="callout">
-    <div class="badge">""" + theme_chaleur.ic('calebasse') + """<span>Appel à candidature</span></div>
-    <p><b>Un groupe de pratique engagé se retrouve au Nid, à Paris</b> : un rendez-vous par mois,
-    deux heures de pratique, sur un an. Il reste <b>environ quatre places</b>, et
-    <b>on peut rejoindre le groupe à tout moment</b> — il n’y a pas de date limite pour
-    candidater. C’est le sujet de cette page.</p>
-    <p class="small">Les trois dates annoncées plus bas sont les rendez-vous <b>de ce groupe</b> :
-    on ne s’y inscrit pas à la séance. Vous cherchez plutôt un atelier pour un festival, un
+    <div class="badge">""" + theme_chaleur.ic('calebasse') + """<span>Groupe de pratique calebasse</span></div>
+    <p><b>Un groupe de pratique de calebasse se retrouve au Nid, à Paris</b>, avec David Lesage :
+    on s’engage sur <b>6 cours de 2 heures</b>, et l’engagement est <b>reconductible</b>.
+    Pas sûr·e de toi ? <b>Un cours d’essai, payant, est possible</b> pour te décider.</p>
+    <p class="small">Pour rejoindre le groupe, on commence par <b>un appel à David</b>, qui valide
+    avec toi la possibilité de t’y joindre. Vous cherchez plutôt un atelier pour un festival, un
     événement ou un cercle que vous réunissez vous-même ? C’est
     <a href="#interventions">ailleurs qu’au Nid</a>.</p>
   </div>
 
   <div class="cta">
-    <a class="btn" href="#candidature">Rejoindre le groupe</a>
-    <a class="btn ghost" href="#appel">Lire l’appel en entier</a>
+    <a class="btn" href="#rejoindre">Rejoindre le groupe</a>
+    <a class="btn ghost" href="#workshops">Voir les prochaines dates</a>
   </div>
   <figure class="hero-fig">
 """ + p('cercle-calebasses', sizes, sizes_attr='(max-width:1080px) 100vw, 1028px', eager=True) + """
@@ -849,6 +911,8 @@ def build_html(sizes):
     # (« Deux heures pour faire l'experience... petit comite ») ouvre le bloc,
     # ses cartes de faits ont rejoint la grille ci-dessus, et sa note (agenda
     # du Nid, contact, code du portail) est reecrite sous les dates.
+    # 🚨 07/12/2026 : tarif et format REMPLACES — 330 € pour 6 cours de 2 h,
+    #    reconductible, cours d'essai payant (voir le docstring). Historique :
     # ⚠️ TARIF FIXE LE 11/09/2026 (mots de David) : « 330€ pour 6 mois soit
     #    55€ le cours payable en 3 fois », regle via la boutique HelloAsso
     #    dediee. Avant cette date, aucun montant n'etait affiche ici (« je
@@ -873,26 +937,26 @@ def build_html(sizes):
     # Repli sans JavaScript = action mailto native + <noscript>.
     A("""
 <section class="blk appel" id="appel"><div class="wrap">
-  <div class="badge">""" + theme_chaleur.ic('calebasse') + """<span>Appel à candidature · il reste environ 4 places</span></div>
-  <h2>Rejoindre le groupe de pratique engagé</h2>
+  <div class="badge">""" + theme_chaleur.ic('calebasse') + """<span>Groupe de pratique · engagement sur 6 cours</span></div>
+  <h2>Rejoindre le groupe de pratique calebasse</h2>
 
   <div class="letter">
     <p class="big">Et si on créait un groupe de pratique calebasse ?</p>
     <p>Plusieurs personnes passées par mes ateliers m’ont dit la même chose : elles voulaient
     continuer. Pas seulement garder le souvenir d’un bel après-midi — une pratique qui s’installe,
     qui creuse, qui progresse. J’ai envie de leur répondre oui.</p>
-    <p>Alors je monte un <b>groupe de pratique régulier à Paris</b> : une progression dans la durée,
-    à la fois collective et personnelle. On se retrouve au Nid, <b>un workshop par mois, pendant un
-    an</b>. Le groupe se connaît, on ne repart pas de zéro à chaque fois — et c’est précisément là
-    que le rythme devient autre chose qu’un exercice.</p>
-    <p>C’est ouvert à toute personne motivée et engagée sur la durée, <b>quel que soit ton
-    niveau</b>. Débutant complet ou déjà à l’aise : ce qui compte, c’est l’envie d’avancer
-    ensemble. Tu n’as pas besoin de posséder une calebasse, elle est fournie. Tu n’as pas besoin de
-    savoir lire la musique. Tu n’as même pas besoin d’« avoir le rythme » — c’est exactement ce
-    qu’on vient travailler.</p>
+    <p>Alors je propose un <b>groupe de pratique régulier à Paris</b> : une progression dans la
+    durée, à la fois collective et personnelle. On se retrouve au Nid et on s’engage sur
+    <b>6 cours de 2 heures</b> — un engagement que l’on peut ensuite <b>reconduire</b>. Le groupe
+    se connaît, on ne repart pas de zéro à chaque fois — et c’est précisément là que le rythme
+    devient autre chose qu’un exercice.</p>
+    <p>C’est ouvert à toute personne motivée, <b>quel que soit ton niveau</b>. Débutant complet ou
+    déjà à l’aise : ce qui compte, c’est l’envie d’avancer ensemble. Tu n’as pas besoin de posséder
+    une calebasse, elle est fournie. Tu n’as pas besoin de savoir lire la musique. Tu n’as même pas
+    besoin d’« avoir le rythme » — c’est exactement ce qu’on vient travailler.</p>
     <p>Ce que je demande, en revanche, c’est l’<b>engagement</b> : un groupe de pratique ne tient
-    que si les gens sont là. Le noyau existe déjà, <b>il me manque environ quatre personnes</b>
-    pour lancer.</p>
+    que si les gens sont là. Si tu hésites, viens d’abord à <b>un cours d’essai</b> — il est payant,
+    et il est là pour que tu puisses te décider en connaissance de cause.</p>
     <p><span class="emo">""" + theme_chaleur.ic('coeur') + """</span>Et ce n’est qu’un début. Mon rêve, c’est de faire de cet espace un lieu vivant : une
     communauté autour du rythme et de cette approche de la musique, mais aussi de petits concerts
     et des soirées partage, où chacun peut venir être qui il est, dans la bienveillance et le
@@ -902,46 +966,46 @@ def build_html(sizes):
 
   <div class="facts">
     <div class="fact"><div class="k">Où</div><div class="v">Le Nid, Paris 20<sup>e</sup><small>29 rue des Orteaux</small></div></div>
-    <div class="fact"><div class="k">Rythme</div><div class="v">1 workshop par mois</div></div>
-    <div class="fact"><div class="k">Durée</div><div class="v">2 heures<small>de pratique, à chaque rendez-vous</small></div></div>
-    <div class="fact"><div class="k">Engagement</div><div class="v">1 an<small>on peut rejoindre à tout moment</small></div></div>
-    <div class="fact"><div class="k">Places</div><div class="v">Environ 4 restantes</div></div>
+    <div class="fact"><div class="k">Engagement</div><div class="v">6 cours de 2 h<small>reconductible</small></div></div>
+    <div class="fact"><div class="k">Participation</div><div class="v">330 €<small>pour les 6 cours de 2 h</small></div></div>
+    <div class="fact"><div class="k">Pour essayer</div><div class="v">1 cours d’essai<small>payant, pour te décider</small></div></div>
     <div class="fact"><div class="k">Niveau</div><div class="v">Tous<small>débutant compris, aucun prérequis musical</small></div></div>
     <div class="fact"><div class="k">Instrument</div><div class="v">Fourni<small>une calebasse, un tapis, deux œufs</small></div></div>
-    <div class="fact"><div class="k">Participation</div><div class="v">330 € les 6 mois<small>soit 55 € le workshop, payable en 3 fois</small></div></div>
-  </div>
-
-  <div class="note">
-    <p><b>Et si le mensuel ne te convient pas ?</b> Dis-le quand même. Le rythme d’un workshop par
-    mois est celui qui se dessine aujourd’hui, mais certains préféreraient tous les quinze jours ou
-    une fois par semaine. Indique ta préférence dans le formulaire : David en tient compte pour
-    fixer le rythme définitif du groupe.</p>
   </div>
 
   <div id="workshops">
-    <h3>Les prochains rendez-vous du groupe</h3>
+    <h3>Les prochains cours du groupe</h3>
     <p class="body">Deux heures pour faire l’expérience du rythme à travers la calebasse, ton corps
-    et ta voix. Au Nid, ces rendez-vous se déroulent en <b>petit comité</b> : chacun a sa calebasse,
+    et ta voix. Au Nid, ces cours se déroulent en <b>petit comité</b> : chacun a sa calebasse,
     et David peut passer auprès de chacun.</p>
-    <p class="body"><b>Ces trois dates sont celles du groupe de pratique engagé</b>, et de personne
-    d’autre : ce ne sont pas des ateliers ouverts, on ne s’y inscrit pas à la séance. Elles sont
-    affichées ici parce qu’elles disent concrètement à quoi ressemble l’année — et on les rejoint
-    en posant sa candidature.</p>
+    <p class="body">Ces dates sont celles <b>du groupe de pratique</b> : on ne s’y inscrit pas à la
+    séance, on rejoint le groupe (ou on vient à un cours d’essai) après en avoir parlé avec David.</p>
 """ + dates_groupe() + """
     <div class="note">
-      <p><b>On peut rejoindre le groupe à tout moment</b>, y compris en cours d’année : il n’y a
-      pas de session de candidature qui se ferme, ni de date limite.
-      <a href="#candidature" style="color:var(--gold2);text-decoration:underline;text-decoration-color:rgba(216,178,90,.45);text-underline-offset:3px">Poser ma candidature</a>.</p>
-      <p>Participation et modalités pratiques : <a href="{M}" style="color:var(--gold2);text-decoration:underline;text-decoration-color:rgba(216,178,90,.45);text-underline-offset:3px">contact@resonancesproductions.org</a>.
+      <p>Ces cours figurent aussi dans l’agenda du Nid, avec les autres rendez-vous du lieu :
+      <a href="/le-nid#agenda" style="color:var(--gold2);text-decoration:underline;text-decoration-color:rgba(216,178,90,.45);text-underline-offset:3px">voir l’agenda du Nid</a>.
       Le code du portail vous est communiqué avec votre confirmation.</p>
-      <p>Ces rendez-vous figurent aussi dans l’agenda du Nid, avec les autres rendez-vous du lieu :
-      <a href="/le-nid#agenda" style="color:var(--gold2);text-decoration:underline;text-decoration-color:rgba(216,178,90,.45);text-underline-offset:3px">voir l’agenda du Nid</a>.</p>
     </div>
+  </div>
 
+  <div id="rejoindre">
+    <h3>Comment rejoindre le groupe</h3>
+    <ol class="lst">
+      <li><b>Appelle David</b> au <a href="tel:+33610733152" style="color:var(--gold2);text-decoration:underline;text-decoration-color:rgba(216,178,90,.45);text-underline-offset:3px">06 10 73 31 52</a> : vous validez
+      ensemble la possibilité de rejoindre le groupe, et s’il vaut mieux commencer par un cours
+      d’essai.</li>
+      <li><b>Un cours d’essai, si tu veux te décider</b> : il est payant ; David t’en précise les
+      modalités au téléphone.</li>
+      <li><b>Tu règles ton engagement</b> — 330 € pour 6 cours de 2 h — sur la boutique HelloAsso
+      de l’association.</li>
+    </ol>
+    <div class="cta">
+      <a class="btn" href="tel:+33610733152">Appeler David · 06 10 73 31 52</a>
+      <a class="btn ghost" href=\"""" + HELLOASSO_GROUPE + """\" target="_blank" rel="noopener">Payer les 6 cours (330 €) ↗</a>
+    </div>
     <div class="note">
-      <p><b>Régler sa participation</b> : 330 € pour les 6 mois, soit 55 € le workshop, payable en 3
-      fois — via la boutique HelloAsso dédiée :
-      <a href=\"""" + HELLOASSO_GROUPE + """\" target="_blank" rel="noopener" style="color:var(--gold2);text-decoration:underline;text-decoration-color:rgba(216,178,90,.45);text-underline-offset:3px">accéder au paiement ↗</a>.</p>
+      <p>Merci d’<b>appeler David avant de payer</b> : c’est lui qui valide ta place dans le groupe.
+      Tu préfères écrire ? <a href="#candidature" style="color:var(--gold2);text-decoration:underline;text-decoration-color:rgba(216,178,90,.45);text-underline-offset:3px">Laisse-lui un message</a>, il te rappelle.</p>
       <p>⚠️ HelloAsso, la plateforme de paiement utilisée, ajoute par défaut une <b>contribution
       facultative</b> à son fonctionnement. Elle est modifiable : pensez à vérifier ce montant sur
       la page de paiement et à le mettre à 0 € si vous ne souhaitez pas la verser.</p>
@@ -951,7 +1015,7 @@ def build_html(sizes):
   <div class="xp" id="experience">
     <div class="h-min">Ce qui est déjà éprouvé</div>
     <h3>26 ateliers de rythme déjà animés depuis 2023</h3>
-    <p class="body">S’engager un an, ça se décide sur du concret plutôt que sur une promesse.
+    <p class="body">S’engager sur six cours, ça se décide sur du concret plutôt que sur une promesse.
     Depuis 2023, David a animé <b>26 ateliers</b> de rythme — <b>23 à la calebasse</b> et
     <b>3 de harpe africaine et de voix</b> — <b>en France, en Suisse et en Hongrie</b>. En petit
     comité comme en grand cercle de festival, le dernier au Nid en mars 2026.</p>
@@ -967,28 +1031,29 @@ def build_html(sizes):
       <li><b>En Suisse et ailleurs en France</b> — le théâtre OZ de Martigny, l’église
       Saint-Jean-l’Évangéliste de Tourcoing, et Le Nid.</li>
     </ul>
-    <p class="body">Ce n’est pas un palmarès. C’est ce qui permet de te proposer une année sans
-    la promettre à la légère : la manière de faire entrer un groupe dans le rythme a été éprouvée
-    assez souvent, et dans des contextes assez différents, pour ne pas s’improviser en chemin. Un
-    atelier de deux heures et un groupe suivi sur douze mois ne demandent pas la même chose — mais
-    tu ne seras pas le premier cercle que David fait démarrer.</p>
+    <p class="body">Ce n’est pas un palmarès. C’est ce qui permet de te proposer un engagement
+    sans le promettre à la légère : la manière de faire entrer un groupe dans le rythme a été
+    éprouvée assez souvent, et dans des contextes assez différents, pour ne pas s’improviser en
+    chemin. Un atelier de deux heures et un groupe suivi dans la durée ne demandent pas la même
+    chose — mais tu ne seras pas le premier cercle que David fait démarrer.</p>
   </div>
 
   <form class="form" id="candidature"
-        action="mailto:contact@resonancesproductions.org?subject=Candidature%20%E2%80%94%20groupe%20de%20pratique%20calebasse"
+        action="mailto:contact@resonancesproductions.org?subject=Groupe%20de%20pratique%20calebasse%20%E2%80%94%20message%20pour%20David"
         method="post" enctype="text/plain">
-    <h3>Poser ma candidature</h3>
-    <p class="intro">Quelques minutes, et David te répond personnellement. Les champs marqués
-    d’une <span class="req">*</span> sont nécessaires.</p>
+    <h3>Tu préfères écrire ? Laisse un message à David</h3>
+    <p class="intro">Le plus simple reste d’appeler David. Si tu ne peux pas, laisse-lui ici un
+    message avec ton numéro : il te rappelle pour valider avec toi la possibilité de rejoindre le
+    groupe. Les champs marqués d’une <span class="req">*</span> sont nécessaires.</p>
 
     <noscript>
       <div class="note" style="margin-top:18px">
         <p><b>JavaScript est désactivé.</b> Le bouton ci-dessous ouvrira quand même votre logiciel
         de messagerie, mais la mise en forme sera brute. Le plus simple est d’écrire directement à
         <a href="mailto:contact@resonancesproductions.org" style="color:var(--gold2)">contact@resonancesproductions.org</a>
-        en indiquant : prénom, nom, email, téléphone (facultatif), votre niveau (débutant / a déjà
-        pratiqué / plus avancé), le rythme souhaité (1×/mois, tous les 15 jours, 1×/semaine), vos
-        disponibilités, et quelques lignes sur ce qui vous donne envie d’en faire partie.</p>
+        en indiquant : prénom, nom, email, téléphone, votre niveau (débutant / a déjà pratiqué /
+        plus avancé), si vous souhaitez commencer par un cours d’essai ou vous engager directement
+        sur 6 cours, et quelques lignes sur ce qui vous donne envie d’en faire partie.</p>
       </div>
     </noscript>
 
@@ -1012,7 +1077,7 @@ def build_html(sizes):
         <span class="err" role="alert"></span>
       </div>
       <div class="f">
-        <label for="c-tel">Téléphone <span class="hint inl">(facultatif)</span></label>
+        <label for="c-tel">Téléphone <span class="hint inl">(pour que David te rappelle)</span></label>
         <input id="c-tel" name="telephone" type="tel" autocomplete="tel">
         <span class="err" role="alert"></span>
       </div>
@@ -1032,13 +1097,13 @@ def build_html(sizes):
     </div>
 
     <fieldset>
-      <legend>Le rythme qui te conviendrait le mieux <span class="req">*</span>
-        <span class="hint">Le groupe démarre sur un workshop par mois ; ta préférence compte pour la suite.</span>
+      <legend>Tu souhaites <span class="req">*</span>
+        <span class="hint">Rien n’est engagé à ce stade : David en parle avec toi avant tout paiement.</span>
       </legend>
       <div class="opts">
-        <label class="opt"><input type="radio" name="rythme" value="1 fois par mois" required> Une fois par mois</label>
-        <label class="opt"><input type="radio" name="rythme" value="Tous les 15 jours"> Tous les 15 jours</label>
-        <label class="opt"><input type="radio" name="rythme" value="1 fois par semaine"> Une fois par semaine</label>
+        <label class="opt"><input type="radio" name="souhait" value="Commencer par un cours d’essai (payant)" required> Commencer par un cours d’essai (payant)</label>
+        <label class="opt"><input type="radio" name="souhait" value="M’engager directement sur 6 cours"> M’engager directement sur 6 cours</label>
+        <label class="opt"><input type="radio" name="souhait" value="Je ne sais pas encore, j’aimerais en parler"> Je ne sais pas encore, j’aimerais en parler</label>
       </div>
       <span class="err" role="alert"></span>
     </fieldset>
@@ -1050,7 +1115,7 @@ def build_html(sizes):
     </div>
 
     <div class="f">
-      <label for="c-motiv">Pourquoi tu veux en faire partie <span class="req">*</span>
+      <label for="c-motiv">Ce qui te donne envie d’en faire partie <span class="req">*</span>
         <span class="hint">Quelques lignes suffisent — dis-le avec tes mots.</span>
       </label>
       <textarea id="c-motiv" name="motivation" rows="6" required></textarea>
@@ -1060,7 +1125,7 @@ def build_html(sizes):
     <div class="summary" id="form-summary" role="alert" aria-live="assertive"></div>
 
     <div class="form-actions">
-      <button class="btn" type="submit">Composer ma candidature ✉</button>
+      <button class="btn" type="submit">Composer mon message ✉</button>
       <span class="hint" style="color:var(--muted);font-size:14.5px">Ouvre ta messagerie avec le message déjà écrit.</span>
     </div>
 
@@ -1070,7 +1135,7 @@ def build_html(sizes):
     transmises à personne d’autre.</p>
 
     <div class="sent" id="form-sent" aria-live="polite">
-      <h4>Ta candidature est prête ✦</h4>
+      <h4>Ton message est prêt ✦</h4>
       <p>Ta messagerie devrait s’être ouverte avec ce message — <b>il reste à l’envoyer</b>.
       Si rien ne s’est ouvert, copie le texte ci-dessous et envoie-le à
       contact@resonancesproductions.org.</p>
