@@ -994,14 +994,14 @@ def build_html(sizes):
       <li><b>Appelle David</b> au <a href="tel:+33610733152" style="color:var(--gold2);text-decoration:underline;text-decoration-color:rgba(216,178,90,.45);text-underline-offset:3px">06 10 73 31 52</a> : vous validez
       ensemble la possibilité de rejoindre le groupe, et s’il vaut mieux commencer par un cours
       d’essai.</li>
-      <li><b>Un cours d’essai, si tu veux te décider</b> : il est payant ; David t’en précise les
-      modalités au téléphone.</li>
+      <li><b>Un cours d’essai, si tu veux te décider</b> : il est payant et se règle sur la même
+      boutique HelloAsso que les 6 cours.</li>
       <li><b>Tu règles ton engagement</b> — 330 € pour 6 cours de 2 h — sur la boutique HelloAsso
       de l’association.</li>
     </ol>
     <div class="cta">
       <a class="btn" href="tel:+33610733152">Appeler David · 06 10 73 31 52</a>
-      <a class="btn ghost" href=\"""" + HELLOASSO_GROUPE + """\" target="_blank" rel="noopener">Payer les 6 cours (330 €) ↗</a>
+      <a class="btn ghost" href=\"""" + HELLOASSO_GROUPE + """\" target="_blank" rel="noopener">Payer le cours d’essai ou les 6 cours ↗</a>
     </div>
     <div class="note">
       <p>Merci d’<b>appeler David avant de payer</b> : c’est lui qui valide ta place dans le groupe.
