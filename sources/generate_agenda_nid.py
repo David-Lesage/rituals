@@ -196,7 +196,7 @@ DESCR = {
  'mensuel':  'Le rendez-vous mensuel du Nid : un temps convivial qui melange pratique, musique et partage, dans un cadre intime. Reserve aux adherents de l\'association.',
  'concert':  'Un concert en format intime : voix, handpan electronique, harpe africaine (Ngoni), calebasse et percussions electro-organiques.',
  'yoga':     'Atelier de yoga guide par Iris Chasles : yoga postural, respiration et meditation. Pratique accessible a tous les niveaux.',
- 'rythme':   'Rendez-vous mensuel du groupe de pratique engage, avec David Lesage : deux heures de pratique, les bases, les frappes, la pulsation collective. Aucun prerequis musical. Ce n\'est pas un atelier ouvert a la seance : on rejoint le groupe sur candidature, a tout moment.',
+ 'rythme':   'Groupe de pratique de calebasse avec David Lesage : deux heures de pratique, les bases, les frappes, la pulsation collective. Aucun prerequis musical. Engagement sur 6 cours, reconductible ; un cours d\'essai payant est possible pour se decider. On rejoint le groupe apres un appel a David.',
  'showcase': 'Presentation, decouverte et essai d\'instruments d\'exception : le Neotone (handpan electronique de facture professionnelle), des handpans acoustiques Yishama, la calebasse, le Gonilele (petite harpe africaine) et des micros concus pour le handpan. Des instruments faits main, produits en tres petites series, dont la valeur atteint plusieurs milliers d\'euros. David Lesage les presente, les fait sonner devant vous, repond aux questions, puis les met entre vos mains. Gratuit, sur inscription, environ 2 h. Aucune experience requise.',
 }
 
@@ -206,7 +206,7 @@ DESCR_FR = {
  'mensuel':  'Le rendez-vous mensuel du Nid : un temps convivial qui mélange pratique, musique et partage, dans un cadre intime. Réservé aux adhérents de l’association.',
  'concert':  'Un concert en format intime : voix, handpan électronique, harpe africaine (Ngoni), calebasse et percussions électro-organiques.',
  'yoga':     'Atelier de yoga guidé par Iris Chasles : yoga postural, respiration et méditation. Pratique accessible à tous les niveaux.',
- 'rythme':   'Rendez-vous mensuel du groupe de pratique engagé, avec David Lesage : deux heures de pratique, les bases, les frappes, la pulsation collective. Aucun prérequis musical. Ce n\'est pas un atelier ouvert à la séance : on rejoint le groupe sur candidature, à tout moment.',
+ 'rythme':   'Groupe de pratique de calebasse avec David Lesage : deux heures de pratique, les bases, les frappes, la pulsation collective. Aucun prérequis musical. Engagement sur 6 cours, reconductible ; un cours d\'essai payant est possible pour se décider. On rejoint le groupe après un appel à David.',
  'showcase': 'Présentation, découverte & essai d’instruments d’exception : le Neotone (handpan électronique de facture professionnelle), des handpans acoustiques Yishama, la calebasse, le Gonilélé (petite harpe africaine) et des micros conçus pour le handpan. Des instruments faits main, produits en très petites séries, dont la valeur atteint plusieurs milliers d’euros. David Lesage les présente, les fait sonner devant vous, répond à toutes les questions, puis les met entre vos mains. Gratuit, sur inscription, environ 2 h. Aucune expérience requise.',
 }
 ACCES_PUBLIC_FR = ('Au fond de la cour, porte verte, 3e étage. '

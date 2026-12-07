@@ -1074,7 +1074,8 @@ def _fin_utc(iso, heure):
 # page doit montrer — une decision de David, pas d'un script.
 # Ce qu'on peut faire sans rien decider : le DIRE, a chaque execution.
 AUTRES = (
-    ('generate_rythme.py', 'rythme', '/rythme-calebasse'),
+    # 07/12/2026 : /rythme-calebasse lit desormais EVENTS (type rythme),
+    # elle n'a plus de dates propres a comparer.
     ('generate_concert_dl.py', 'concert', '/concerts-david-lesage'),
 )
 
