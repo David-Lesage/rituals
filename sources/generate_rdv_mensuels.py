@@ -1179,6 +1179,14 @@ def _abonnement():
 # bord gauche.
 # ⚠️ La note est ICI et pas dans le CSS : le depot est public, et un garde-fou
 # refuse les commentaires de plus d'une ligne dans la feuille livree.
+# ⚠️ 07/12/2026 (David : « pourquoi il y a 2 boutons réserver sa place ? ») :
+#    le bouton du BAS n'existe que pour celui qui a lu un recit. Sans recit,
+#    programme ni phrase de cloture, il tombait juste sous celui du haut.
+def _bouton_bas(d):
+    return bool(d.get('resa') and (d.get('recit') or d.get('au_programme')
+                                   or d.get('fin') or not d.get('faits')))
+
+
 def _encart_complet(d, marque=''):
     bloc = ['<section class="rdv-block" id="%s"%s><div class="wrap">'
             % (d['ancre'], marque),
@@ -1242,7 +1250,7 @@ def _encart_complet(d, marque=''):
     if d.get('fin'):
         bloc.append('<p>%s</p>' % d['fin'])
     boutons = ''
-    if d.get('resa'):
+    if _bouton_bas(d):
         boutons = ('<a class="btn" href="%s" target="_blank"'
                    ' rel="noopener">%s</a>'
                    % (d['resa'], d['resa_texte']))
@@ -1580,7 +1588,8 @@ def _controle_structure():
     publiees = [d for d in SOIREES if d.get('titre')]
     haut = [d for d in publiees if d.get('faits') and d.get('resa')]
     attendu = sum(1 for d in haut if d['resa'] == INSTATIC_RESA) \
-        + sum(1 for d in publiees if d.get('resa') == INSTATIC_RESA)
+        + sum(1 for d in publiees if d.get('resa') == INSTATIC_RESA
+              and _bouton_bas(d))
     if HTML.count(INSTATIC_RESA) != attendu:
         raise SystemExit('!! ABANDON : %d occurrence(s) du lien de billetterie '
                          'd’INSTATIC, attendu %d (un bouton sous la fiche '
@@ -1591,7 +1600,8 @@ def _controle_structure():
             ('Réserver ma place ↗', 'sous la fiche pratique', len(haut)),
             ('Réserver ma place — 20 € ↗', 'en bas de l’encart',
              sum(1 for d in publiees
-                 if d.get('resa_texte') == 'Réserver ma place — 20 € ↗'))):
+                 if d.get('resa_texte') == 'Réserver ma place — 20 € ↗'
+                 and _bouton_bas(d)))):
         if HTML.count('>%s<' % libelle) != combien:
             raise SystemExit('!! ABANDON : le bouton « %s » (%s) apparait %d '
                              'fois, attendu %d. Page NON ecrite.'
