@@ -1287,8 +1287,15 @@ def dates_courtes(typ, n=3, extra=''):
     et qui dit ce qu'il est. Le separateur, lui, est un `<i>` POSE A
     L'INTERIEUR de la date : il disparait avec elle (pas de « · » orphelin).
     """
+    # 07/12/2026 (David : « il manque la date du concert de David », « et
+    # aussi la date du concert de rituals ») : un concert donne lors d'un
+    # rendez-vous mensuel est range 'mensuel' dans l'agenda. La carte concert
+    # le reprend des que son titre parle de concert ou de RITUALS.
+    def _du_type(t, ti):
+        return t == typ or (typ == 'concert' and t == 'mensuel'
+                            and re.search(r'concert|rituals', ti, re.I))
     items = [(dt.date.fromisoformat(iso), h2)
-             for iso, _h1, h2, t, _ti, _no in EVENTS if t == typ]
+             for iso, _h1, h2, t, ti, _no in EVENTS if _du_type(t, ti)]
     if not items:
         return ''
     cle = 'offer-' + typ
@@ -1413,7 +1420,7 @@ def lien_action(url, libelle):
 # carte peut evoluer sans casser l'injection d'une autre.
 CARTES_ACTION = (
     ('au plus près du public.</p>\n      <div class="who">Avec David Lesage</div>',
-     [(CONCERT_SOLO, 'réserver un concert ↗')], 'concert'),
+     [(RESA_MENSUEL, 'réserver un concert ↗')], 'concert'),
     ('retrouver de l’espace intérieur.</p>\n      <div class="who">Avec Iris Chasles</div>',
      [(YOGA_INS, 's’inscrire à l’atelier ↗')], 'yoga'),
     # 17/08/2026 : « voir les workshops » envoyait vers une offre qui n'existe
@@ -1430,7 +1437,7 @@ CARTES_ACTION = (
 # Les deux dernieres lignes existaient avant ce chantier — elles sont dans la
 # garde pour qu'une carte ne puisse pas perdre son bouton en silence.
 BOUTONS_ATTENDUS = (
-    (CONCERT_SOLO, 'réserver un concert ↗'),
+    (RESA_MENSUEL, 'réserver un concert ↗'),
     (YOGA_INS, 's’inscrire à l’atelier ↗'),
     ('/rythme-calebasse#candidature', 'rejoindre le groupe →'),
     (COURS_DAVID, 'les cours de David ↗'),
