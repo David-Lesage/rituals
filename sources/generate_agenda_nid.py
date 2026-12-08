@@ -153,6 +153,7 @@ EVENTS = [
     ('2027-06-04', '19:30', '22:00', 'mensuel',  'RITUALS au Nid', ''),
     ('2027-06-06', '16:30', '19:00', 'yoga',     'Atelier de yoga', 'avec Iris Chasles'),
     ('2027-06-27', '15:00', '17:00', 'showcase', 'Présentation d’instruments d’exception', ''),
+    ('2027-07-04', '20:00', '22:00', 'concert',  'Sortie de Résidence — David, Iris & Julien', 'le trio en concert'),
 ]
 
 #: identifiant Google -> type. Memoire qui survit aux
@@ -174,6 +175,7 @@ TYPE_PAR_UID = {
     'g7op0p9rotohfu0rumicpeg85k': 'showcase',
     'h34rov36t6jp1jsr118iuqf0jo': 'mensuel',
     'i8cfshgn5h8qp7315vsohknl28': 'showcase',
+    'n2ripaafa99cdmc00866tueal8': 'concert',
     'qctiuqtuftftnfq7ftqt0d3b5o': 'showcase',
     's98qspg2pfjbd01gns8ctl0468': 'showcase',
     'scdc7ot1h1856br04mm6svhdlc': 'mensuel',
