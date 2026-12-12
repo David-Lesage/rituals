@@ -360,7 +360,7 @@ body.ph-lock{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 </style>
 <script>
 (function(){
-var F=["2026-12-12T16:00:00Z","2027-01-23T16:00:00Z","2027-02-06T16:00:00Z","2027-03-20T16:00:00Z","2027-04-03T15:00:00Z"],B=[["rythme-dates",[0,1,2,3,4],0,"block",0,0]],n=Date.now(),r=[],i,k,j;
+var F=["2027-01-23T16:45:00Z","2027-02-06T16:00:00Z","2027-03-20T16:00:00Z","2027-04-03T15:00:00Z"],B=[["rythme-dates",[0,1,2,3],0,"block",0,0]],n=Date.now(),r=[],i,k,j;
 function passe(x){return Date.parse(F[x])<=n;}
 for(i=0;i<F.length;i++){if(passe(i))r.push('html [data-dt="'+i+'"]{display:none!important}');}
 for(k=0;k<B.length;k++){
@@ -498,27 +498,22 @@ s.appendChild(document.createTextNode(r.join('')));document.head.appendChild(s);
     <p class="body">Ces dates sont celles <b>du groupe de pratique</b> : on ne s’y inscrit pas à la
     séance, on rejoint le groupe (ou on vient à un cours d’essai) après en avoir parlé avec David.</p>
     <div class="dates">
-      <div class="date" data-dt="0" data-dt-fin="2026-12-12T16:00:00Z">
-        <div class="d">Samedi 12 décembre 2026</div>
-        <div class="h">15 h – 17 h</div>
-        <div class="tag">Groupe de pratique calebasse</div>
-      </div>
-      <div class="date" data-dt="1" data-dt-fin="2027-01-23T16:00:00Z">
+      <div class="date" data-dt="0" data-dt-fin="2027-01-23T16:45:00Z">
         <div class="d">Samedi 23 janvier 2027</div>
-        <div class="h">15 h – 17 h</div>
+        <div class="h">15 h 45 – 17 h 45</div>
         <div class="tag">Groupe de pratique calebasse</div>
       </div>
-      <div class="date" data-dt="2" data-dt-fin="2027-02-06T16:00:00Z">
+      <div class="date" data-dt="1" data-dt-fin="2027-02-06T16:00:00Z">
         <div class="d">Samedi 6 février 2027</div>
         <div class="h">15 h – 17 h</div>
         <div class="tag">Groupe de pratique calebasse</div>
       </div>
-      <div class="date" data-dt="3" data-dt-fin="2027-03-20T16:00:00Z">
+      <div class="date" data-dt="2" data-dt-fin="2027-03-20T16:00:00Z">
         <div class="d">Samedi 20 mars 2027</div>
         <div class="h">15 h – 17 h</div>
         <div class="tag">Groupe de pratique calebasse</div>
       </div>
-      <div class="date" data-dt="4" data-dt-fin="2027-04-03T15:00:00Z">
+      <div class="date" data-dt="3" data-dt-fin="2027-04-03T15:00:00Z">
         <div class="d">Samedi 3 avril 2027</div>
         <div class="h">15 h – 17 h</div>
         <div class="tag">Groupe de pratique calebasse</div>

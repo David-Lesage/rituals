@@ -133,9 +133,8 @@ CAL_WEBCAL = ('webcal://calendar.google.com/calendar/ical/'
 
 # --- DEBUT DES DATES SYNCHRONISEES (ecrit par sources/synchro_agenda.py) ---
 EVENTS = [
-    ('2026-12-12', '15:00', '17:00', 'rythme',   'Groupe de pratique calebasse', 'avec David Lesage · engagement 6 cours'),
     ('2027-01-10', '16:30', '19:00', 'yoga',     'Atelier de yoga', 'avec Iris Chasles'),
-    ('2027-01-23', '15:00', '17:00', 'rythme',   'Groupe de pratique calebasse', 'avec David Lesage · engagement 6 cours'),
+    ('2027-01-23', '15:45', '17:45', 'rythme',   'Groupe de pratique calebasse', 'avec David Lesage · engagement 6 cours'),
     ('2027-01-30', '15:00', '17:00', 'showcase', 'Présentation d’instruments d’exception', ''),
     ('2027-02-05', '19:00', '22:00', 'mensuel',  'Rendez-vous mensuel au Nid — Scène ouverte', 'scène ouverte'),
     ('2027-02-06', '15:00', '17:00', 'rythme',   'Groupe de pratique calebasse', 'avec David Lesage · engagement 6 cours'),
@@ -163,7 +162,6 @@ TYPE_PAR_UID = {
     '61j3ic9p74smabb66spm6b9k6com4bb16kpmcbb171i34ohmcko3gcr568': 'yoga',
     '6lij4pb4cphj8bb2c4r3eb9kcks3gbb1cdijcb9lcos68oj46ti3copj74': 'rythme',
     '6sq3gcpgc5gjeb9lc8s3cb9k6ksj6b9p74rjcbb565h3acb5cpj64d1g6s': 'yoga',
-    '6thjgob661i62b9lcdi30b9k6phjabb26thjcbb4cpij6chp68qm8d1n6s': 'rythme',
     '70q3gp9jc5hj2bb564qj8b9k75j32b9p6oojgb9gc5i3ic9oc8q64c9g6o': 'yoga',
     '75ijgdpj6hi3ib9h6lhm2b9k6spjebb170o62b9j6gom6dpjc5hm4pj170': 'yoga',
     '7iu89630ne2llo0441qkhsjvj8': 'showcase',
